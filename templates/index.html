@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>🏠 House Price Predictor</title>
+    <style>
+        body { font-family: Arial; background-color: #f4f4f9; text-align: center; }
+        .form-box { margin: 50px auto; padding: 20px; width: 300px; background: white; border-radius: 10px; }
+        input, select { width: 90%; padding: 8px; margin: 5px; }
+        button { padding: 10px 20px; background-color: teal; color: white; border: none; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="form-box">
+        <h2>🏠 House Price Predictor</h2>
+        <form method="POST" action="/predict">
+            <input type="number" name="area" placeholder="Enter area (sqft)" required><br>
+            <input type="number" name="bedrooms" placeholder="Number of bedrooms" required><br>
+            <select name="location">
+                <option>Downtown</option>
+                <option>Suburb</option>
+                <option>Countryside</option>
+            </select><br>
+            <input type="number" name="age" placeholder="House age (years)" required><br>
+            <button type="submit">Predict Price</button>
+        </form>
+        {% if prediction_text %}
+            <h3 style="margin-top:20px; color:green;">{{ prediction_text }}</h3>
+        {% endif %}
+    </div>
+</body>
+</html>
